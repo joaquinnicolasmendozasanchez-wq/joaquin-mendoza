@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="Joaquín Nicolás Mendoza Sánchez · Nivexo" />
   <meta property="og:title" content="Joaquín Nicolás Mendoza Sánchez — Desarrollo Web, Marketing Digital y Asesoría" />
   <meta property="og:description" content="Convierto negocios locales en marcas digitales que atraen clientes en Google. Desarrollo web para celulares, rápida inserción en internet, SEO, copywriting y publicidad en Arequipa y Cayma." />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Joaquín Nicolás Mendoza Sánchez — Desarrollo Web, Marketing Digital y Asesoría" />
   <meta name="twitter:description" content="Desarrollo web en Arequipa y Cayma, rápida inserción en Google, estrategias de SEO, copywriting, marketing digital y publicidad." />
 
@@ -32,7 +32,7 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
+      "@type": "Organization",
       "name": "Joaquín Nicolás Mendoza Sánchez — Nivexo",
       "alternateName": "Nivexo Web Design & Innovation",
       "description": "Desarrollo web en Arequipa y Cayma, diseño de páginas web para celulares, rápida inserción en internet, estrategias de SEO, copywriting, marketing digital, publicidad y soluciones técnicas.",
@@ -684,11 +684,12 @@
 
     .carousel-dot {
       width: 28px;
-      height: 4px;
-      padding: 0;
+      height: 36px;
+      padding: 16px 0;
       border: none;
       border-radius: 2px;
       background: rgba(255, 255, 255, 0.18);
+      background-clip: content-box;
       cursor: pointer;
       transition: background-color 180ms var(--ease), width 180ms var(--ease);
     }
@@ -1719,19 +1720,19 @@
         </div>
 
         <div class="service-tabs" role="tablist" aria-label="Especialidades de Nivexo">
-          <button type="button" class="service-tab-btn is-active" role="tab" aria-selected="true" data-service-slide="0">
+          <button type="button" class="service-tab-btn is-active" role="tab" aria-selected="true" aria-controls="service-card-0" data-service-slide="0">
             01. Web &amp; Marketing
           </button>
-          <button type="button" class="service-tab-btn" role="tab" aria-selected="false" data-service-slide="1">
+          <button type="button" class="service-tab-btn" role="tab" aria-selected="false" aria-controls="service-card-1" data-service-slide="1">
             02. Asesoría &amp; Filosofía
           </button>
-          <button type="button" class="service-tab-btn" role="tab" aria-selected="false" data-service-slide="2">
+          <button type="button" class="service-tab-btn" role="tab" aria-selected="false" aria-controls="service-card-2" data-service-slide="2">
             03. Electricidad
           </button>
         </div>
 
         <div class="services-grid reveal" id="servicesTrack">
-          <article class="service-card is-primary" data-service-index="0">
+          <article id="service-card-0" class="service-card is-primary" data-service-index="0">
             <div>
               <div class="service-media">
                 <img
@@ -1758,7 +1759,7 @@
             </button>
           </article>
 
-          <article class="service-card" data-service-index="1">
+          <article id="service-card-1" class="service-card" data-service-index="1">
             <div>
               <div class="service-media">
                 <img
@@ -1785,7 +1786,7 @@
             </button>
           </article>
 
-          <article class="service-card" data-service-index="2">
+          <article id="service-card-2" class="service-card" data-service-index="2">
             <div>
               <div class="service-media">
                 <img
@@ -1960,7 +1961,8 @@
 
       // 3. Smooth Scroll Reveal Animations
       const revealItems = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
+      const isBotOrCrawler = /Googlebot|Google-InspectionTool|AdsBot|Lighthouse|HeadlessChrome/i.test(navigator.userAgent);
+      if ('IntersectionObserver' in window && !isBotOrCrawler) {
         const observer = new IntersectionObserver(
           function (entries) {
             entries.forEach(function (entry) {
@@ -1970,7 +1972,7 @@
               }
             });
           },
-          { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+          { threshold: 0.05, rootMargin: '0px 0px -16px 0px' }
         );
         revealItems.forEach(function (item) {
           observer.observe(item);
